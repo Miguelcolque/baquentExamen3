@@ -1,0 +1,177 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "API de Análisis de Proveedores",
+    "description": "API para análisis de proveedores y órdenes de compra",
+    "contact": {
+      "name": "Soporte",
+      "email": "soporte@ejemplo.com"
+    },
+    "version": "v1"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "examen_3"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ProveedorAnalisis/proveedor/{id}": {
+      "get": {
+        "tags": [
+          "ProveedorAnalisis"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProveedorOrdenCompra"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProveedorOrdenCompra"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProveedorOrdenCompra"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ProveedorAnalisis/mejor-proveedor": {
+      "get": {
+        "tags": [
+          "ProveedorAnalisis"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProveedorOrdenCompra"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProveedorOrdenCompra"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProveedorOrdenCompra"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "OrdenCompra": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "proveedorCodigo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fecha": {
+            "type": "string",
+            "nullable": true
+          },
+          "producto": {
+            "type": "string",
+            "nullable": true
+          },
+          "cantidad": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "costoTotal": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProveedorOrdenCompra": {
+        "type": "object",
+        "properties": {
+          "Codigo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "Categoria": {
+            "type": "string",
+            "nullable": true
+          },
+          "Calificacion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "OrdenesCompra": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrdenCompra"
+            },
+            "nullable": true
+          },
+          "TotalGastado": {
+            "type": "number",
+            "format": "double"
+          },
+          "TotalProductosComprados": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Error": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
